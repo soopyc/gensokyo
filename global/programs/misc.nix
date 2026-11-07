@@ -17,6 +17,7 @@
     gh
     dix
     nix-output-monitor
+    pkgs-unstable.rom
     python3
     vim.xxd
     mergiraf
