@@ -2,6 +2,7 @@
   _utils,
   lib,
   config,
+  pkgs-unstable,
   ...
 }:
 let
@@ -31,6 +32,8 @@ in
   services.zipline = {
     enable = true;
     environmentFiles = lib.singleton (secrets.getTemplate "zipline.env");
+
+    package = pkgs-unstable.zipline; # FIXME: workaround. remove on 26.11
 
     settings = {
       CORE_PORT = config.gensokyo.ports.zipline;
