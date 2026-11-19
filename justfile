@@ -28,13 +28,13 @@ help recipe="":
 # general nixos-rebuild operations, add -h for help
 [arg("op", help="nixos-rebuild operations")]
 [arg("system", short='s', long, help="the target system")]
-[arg("nom", short='n', long="nom", value="true", help="use nix-output-monitor")]
+[arg("rom", short='n', long="rom", value="true", help="use rom (nom alt)")]
 [arg("sudo", long, value="true", help="use sudo")]
 [arg("help", short='h', long, value="true", help="show help message")]
 [arg("fast", long, value="true", help="add --no-reexec")]
 [arg("args", long, help="args to pass to nixos-rebuild")]
 [arg("extra-args", help="more args to pass to nixos-rebuild")]
-general op system=`hostname` nom="" sudo="" help="" fast="" args="" *extra-args="":
+general op system=`hostname` rom="" sudo="" help="" fast="" args="" *extra-args="":
 	#!/usr/bin/env sh
 	set -euo pipefail
 	if test "{{help}}" = "true" || test {{op}} = "help"; then
@@ -54,7 +54,7 @@ general op system=`hostname` nom="" sudo="" help="" fast="" args="" *extra-args=
 		{{args}}\
 		{{extra-args}}\
 		{{mkIf(fast, "--no-reexec")}}\
-		{{mkIf(nom, "--log-format internal-json |& nom --json")}}
+		{{mkIf(rom, "--log-format internal-json |& rom")}}
 
 # do something to a remote
 [arg("op", help="nixos-rebuild operations")]
@@ -162,14 +162,14 @@ eval system=`hostname` *args:
 	nix eval '.#nixosConfigurations.{{system}}.config.system.build.toplevel' {{args}}
 
 # build the configuration for a system
-build *args="--nom":
+build *args="--rom":
 	just general "build" {{args}}
 
 # build the configuration for the current system
 [default]
 _build:
-	just general "build" --nom -- --keep-going
-	dix /run/current-system ./result
+	just general "build" --rom -- --keep-going
+	dix diff /run/current-system ./result
 
 # build and cache the derivation for a system
 cache system *args:
@@ -237,7 +237,7 @@ check:
 
 # diff the current system and the one in ./result
 diff:
-	dix /run/current-system ./result
+	dix diff /run/current-system ./result
 
 # update everything in flake.lock and commit
 flake-update:

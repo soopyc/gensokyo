@@ -23,6 +23,7 @@
       ))
       inputs.nixpkgs-unstable.legacyPackages.${system}.dix
       inputs.nixpkgs-unstable.legacyPackages.${system}.just
+      inputs.nixpkgs-unstable.legacyPackages.${system}.rom
       inputs.niks3.packages.${system}.default
     ];
   };
