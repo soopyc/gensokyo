@@ -10,7 +10,6 @@ lib.mkIf config.gensokyo.traits.gui {
       enable = true;
 
       audio.enable = true;
-      jack.enable = true;
       pulse.enable = true;
       alsa = {
         enable = true;

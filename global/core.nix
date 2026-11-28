@@ -31,7 +31,10 @@
     cleanOnBoot = true;
   };
 
-  boot.initrd.systemd.enable = true;
+  # ifd... hmm...
+  #catppuccin.enable = true;
+  catppuccin.autoEnable = false; # shut UP
+  # boot.initrd.systemd.enable = true; # removed in 26.11
   boot.crashDump.enable = true;
 
   boot.kernelParams = [

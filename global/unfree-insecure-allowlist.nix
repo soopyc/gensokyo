@@ -10,6 +10,7 @@
         "osu-lazer-bin"
         "idea"
         "discord"
+        "discord-unwrapped"
         "via"
 
         "brcm-mac-firmware-zstd"

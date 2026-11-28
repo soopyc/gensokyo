@@ -41,9 +41,9 @@ lib.mkMerge [
   (lib.mkIf (!config.gensokyo.traits.sensitive) {
     services.avahi = {
       openFirewall = true;
-      publish = {
-        enable = true;
-        userServices = true;
+      settings.publish = {
+        disable-publishing = false;
+        disable-user-service-publishing = false;
       };
     };
   })

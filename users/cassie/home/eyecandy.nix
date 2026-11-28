@@ -1,6 +1,7 @@
 {
   catppuccin = {
     enable = true;
+    autoEnable = true;
     accent = "pink";
     flavor = "latte";
   };

@@ -21,13 +21,13 @@
     mystia.url = "github:soopyc/mystia";
     # nixpkgs.follows = "mystia/nixpkgs";
     nixpkgs-unstable.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
-    nixpkgs.url = "https://channels.nixos.org/nixos-26.05/nixexprs.tar.zst";
+    nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
 
     nixos-hardware.url = "github:soopyc/nixos-hardware/apple-t2-updates";
-    catppuccin.url = "github:catppuccin/nix/release-26.05";
+    catppuccin.url = "github:catppuccin/nix/release-26.11";
     # hydra.url = "github:NixOS/hydra";
     # ghostty.url = "github:ghostty-org/ghostty";
-    nixvim.url = "github:nix-community/nixvim/nixos-26.05";
+    nixvim.url = "github:nix-community/nixvim/nixos-26.11";
 
     disko = {
       url = "github:nix-community/disko";
@@ -46,7 +46,7 @@
 
     home-manager = {
       # sync with nixpkgs!
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -92,7 +92,6 @@
 
     niks3 = {
       url = "github:Mic92/niks3";
-      inputs.treefmt-nix.follows = "treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
   };

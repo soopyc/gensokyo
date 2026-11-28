@@ -34,7 +34,6 @@
     enable = true;
     consoleMode = "max";
   };
-  boot.initrd.systemd.enable = true;
 
   boot.loader.efi.canTouchEfiVariables = true;
   boot.loader.efi.efiSysMountPoint = "/efi";

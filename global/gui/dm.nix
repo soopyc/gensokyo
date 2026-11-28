@@ -13,6 +13,8 @@ lib.mkIf config.gensokyo.traits.gui {
   #   # theme = "catppuccin-frappe";
   # };
 
+  services.displayManager.defaultSession = lib.mkForce "plasma";
+
   services.displayManager.plasma-login-manager = {
     enable = true;
     # settings handled by kcm
