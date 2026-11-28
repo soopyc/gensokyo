@@ -48,7 +48,7 @@ in
       repo.mainBranch = "kitty";
       messages.fetch.motd = lib.singleton "[i] you are connected to {knot}";
 
-      atproto.plc_directory = "https://plc.directory"; # you set billions of other crap defaults yet you don't set this one
+      atproto.plc_directory = "https://plc.directory";
       contact.email = "knot@soopy.moe";
       xrpc.trusted_proxy_header = "x-forwarded-for";
     };

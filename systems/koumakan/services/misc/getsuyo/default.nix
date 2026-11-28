@@ -10,7 +10,6 @@ let
   # stable nixpkgs (@26.05) has v6 which is practically unusable compared to v7 in unstable.
   python3Packages = inputs.nixpkgs-unstable.legacyPackages.${_system}.python3Packages;
   pkg = python3Packages.buildPythonApplication (final: {
-    __structuredAttrs = true;
 
     name = "gtck-webhook";
     pyproject = false;

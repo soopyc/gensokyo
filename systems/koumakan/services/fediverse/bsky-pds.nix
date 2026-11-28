@@ -28,6 +28,9 @@ in
       PDS_PORT = config.gensokyo.ports.bsky-pds;
       PDS_HOSTNAME = "bsky.soopy.moe";
       PDS_CONTACT_EMAIL_ADDRESS = "me@soopy.moe";
+
+      # random undocumented shit, disabled to see if this does anything useful
+      # PDS_SPACES_MIGRATION_JITTER_WINDOW_MS = "0"; # the window for a random initial publishing delay, defaulting to 24 hours.
     };
     credentials = {
       PDS_EMAIL_SMTP_URL = secrets.get "email/url";

@@ -68,5 +68,7 @@ in
   };
 
   systemd.services.ntfy-sh.serviceConfig.RuntimeDirectory = "ntfy-sh";
-  users.users.nginx.extraGroups = [ config.users.groups.ntfy-sh.name ];
+
+  systemd.services.ntfy-sh.serviceConfig.Group = "ntfy-sh-socket";
+  users.groups.ntfy-sh-socket.members = [ config.services.nginx.user ];
 }

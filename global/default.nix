@@ -7,8 +7,6 @@
 {
   imports = [
     ./core.nix
-    ./gensokyo
-    ./programs
     ./sops.nix
     ./disk.nix
 
@@ -16,6 +14,8 @@
     ../users
 
     ./gui
+    ./gensokyo
+    ./programs
 
     inputs.arion.nixosModules.arion
     inputs.sops-nix.nixosModules.sops

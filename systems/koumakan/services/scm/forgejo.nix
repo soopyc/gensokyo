@@ -27,7 +27,9 @@ in
   };
   services.forgejo = {
     enable = true;
-    package = pkgs.forgejo;
+    package = pkgs.forgejo.override {
+      makeWrapper = pkgs.makeBinaryWrapper;
+    };
 
     repositoryRoot = "${config.services.forgejo.stateDir}/data/repositories";
 
@@ -233,6 +235,7 @@ in
   '';
 
   # get around openssh restrictions
+  # TODO: fix this apparently not being used???
   security.wrappers.forgejo-keys = {
     owner = "root";
     group = config.users.groups.forgejo.name;

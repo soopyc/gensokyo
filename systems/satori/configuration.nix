@@ -2,7 +2,6 @@
   inputs,
   pkgs,
   lib,
-  _system,
   ...
 }:
 {
@@ -37,7 +36,6 @@
   # development
   # services.redis.servers."".enable = true;
 
-  boot.initrd.systemd.enable = true;
   hardware.apple.touchBar = {
     enable = true;
     settings = {
@@ -45,7 +43,7 @@
     };
   };
   hardware.firmware = [
-    inputs.self.packages.${_system}.brcmfmac
+    # inputs.self.packages.${_system}.brcmfmac
   ];
 
   # hardware.apple-t2.firmware.enable = true;
@@ -63,6 +61,7 @@
     # "rd.systemd.break=pre-mount"
     # "rd.systemd.debug_shell=1"
   ];
+  # boot.supportedFilesystems = [ "nfs" ];
 
   systemd = {
     services.tiny-dfr = {

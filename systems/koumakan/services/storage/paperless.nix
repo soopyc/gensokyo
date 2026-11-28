@@ -74,11 +74,6 @@ in
         });
   };
 
-  # TODO: another v3 migration: cannot override generation of _SECRET_KEY in the module... but everything else wants one
-  systemd.services.paperless-web.script = lib.mkForce ''
-    exec ${lib.getExe config.services.paperless.package.python.pkgs.granian} --interface asginl --ws "paperless.asgi:application"
-  '';
-
   services.paperless = {
     enable = true;
     domain = "koakuma.soopy.moe";
@@ -126,10 +121,6 @@ in
       PAPERLESS_CONSUMER_RECURSIVE = true;
       PAPERLESS_CONSUMER_ENABLE_COLLATE_DOUBLE_SIDED = true;
       PAPERLESS_CONSUMER_COLLATE_DOUBLE_SIDED_SUBDIR_NAME = "collate";
-
-      # TODO: pending 3.0 migrations
-      PAPERLESS_DBENGINE = "postgresql";
-      PAPERLESS_NLTK_DIR = "";
     };
 
     configureNginx = true;

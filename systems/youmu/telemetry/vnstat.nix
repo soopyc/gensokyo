@@ -24,45 +24,45 @@ let
   );
 in
 {
-  services.vnstat.enable = true;
+  services.vnstat = {
+    enable = true;
+    settings = {
+      # ; and # marks comments. upstream uses ; for default config entries so we'll follow suit.
 
-  # i don't know what format this is
-  environment.etc."vnstat.conf".text = ''
-    # ; and # marks comments. upstream uses ; for default config entries so we'll follow suit.
+      # default interface
+      Interface = "wan0";
+      AlwaysAddNewInterfaces = 1;
 
-    # default interface
-    Interface wan0
-    AlwaysAddNewInterfaces 1
+      # default list output entry limits (0 = all)
+      #List5Mins = 24;
+      #ListHours = 24;
+      ListDays = 31;
+      #ListMonths = 12;
+      #ListYears = 0;
+      ListTop = 15;
 
-    # default list output entry limits (0 = all)
-    ;List5Mins      24
-    ;ListHours      24
-    ListDays        31
-    ;ListMonths     12
-    ;ListYears       0
-    ListTop         15
+      # db settings
+      UseUTC = 1;
+      UpdateInterval = 10;
+      SaveInterval = 5;
+      DatabaseWriteAheadLogging = 1;
 
-    # db settings
-    UseUTC          1
-    UpdateInterval 10
-    SaveInterval    5
-    DatabaseWriteAheadLogging 1
-
-    # vnstati
-    BarColumnShowsRate 1
-    CBackground        "FFFFFF"
-    CEdge              "AEAEAE"
-    CHeader            "606060"
-    CHeaderTitle       "FFFFFF"
-    CHeaderDate        "FFFFFF"
-    CText              "000000"
-    CLine              "B0B0B0"
-    CLineL             "-"
-    CRx                "83C9FF"
-    CTx                "FFABDF"
-    CRxD               "-"
-    CTxD               "-"
-  '';
+      # vnstati
+      BarColumnShowsRate = 1;
+      CBackground = "FFFFFF";
+      CEdge = "AEAEAE";
+      CHeader = "606060";
+      CHeaderTitle = "FFFFFF";
+      CHeaderDate = "FFFFFF";
+      CText = "000000";
+      CLine = "B0B0B0";
+      CLineL = "-";
+      CRx = "83C9FF";
+      CTx = "FFABDF";
+      CRxD = "-";
+      CTxD = "-";
+    };
+  };
 
   systemd = {
     tmpfiles.settings."50-vnstati-images"."/srv/www/vnstat/".D = {
