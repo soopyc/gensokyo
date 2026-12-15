@@ -57,7 +57,8 @@
     (lib.mkIf config.gensokyo.traits.gui (
       _utils.mkHjemConfig "cassie" "jj/config.toml" {
         value = {
-          git.sign-on-push = true;
+          # git.sign-on-push = true;
+          revsets.git-sign-on-push = "~signed() & mine()";
 
           signing = {
             # behavior = "own";

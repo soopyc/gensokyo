@@ -12,7 +12,7 @@
 
     systemPackages = [
       # jujutsu
-      pkgs.jj
+      pkgs.jujutsu
       # inputs.nixpkgs-unstable.legacyPackages.${_system}.jujutsu
     ];
   };
