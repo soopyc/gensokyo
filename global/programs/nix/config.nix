@@ -40,6 +40,9 @@ lib.mkMerge [
 
       trusted-public-keys = [
         "cache.soopy.moe-1:0RZVsQeR+GOh0VQI9rvnHz55nVXkFardDqfm4+afjPo="
+
+        # CI deployment keys
+        "deploy-tree+20261219@devops.soopy.moe:HcjZPdVHxf2Zs35BIhre8Go941nEJhbgUqLKURBRuZ8="
       ];
 
       fallback = true;
