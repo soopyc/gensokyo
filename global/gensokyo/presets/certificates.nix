@@ -19,8 +19,8 @@ in
 
         defaults = {
           # == lego Configuration ==
-          # In an ideal world we would have an ed/cv25519 algo here but oh well
-          keyType = "ec256"; # Ensure we use ec keys
+          keyType = "ec384"; # Ensure we use ec keys
+          accountKeyType = "mldsa44";
 
           # == LE Configuration ==
           email = "me@soopy.moe";
