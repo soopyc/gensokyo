@@ -57,7 +57,7 @@
     mosh # nixos module not needed; only accessible within tailscale
 
     # external stuff
-    pkgs-unstable.ghostty.terminfo
+    ghostty.terminfo
     inputs.niks3.packages.${_system}.default
   ];
 

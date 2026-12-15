@@ -1,12 +1,12 @@
 {
   lib,
   config,
-  pkgs-unstable,
+  pkgs,
   ...
 }:
 lib.mkIf config.gensokyo.traits.gui (
   let
-    package = pkgs-unstable.ghostty;
+    package = pkgs.ghostty;
   in
   {
     systemd = {

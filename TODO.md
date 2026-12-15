@@ -13,9 +13,11 @@
 - [x] arrpc
 
 - one of
-	- [ ] setup port knocking/fwknop
-		- [ ] shield sshd behind fwknop
-	- [ ] wireguard
+	- [ ] ~~setup port knocking/fwknop~~
+		- [ ] ~~shield sshd behind fwknop~~
+	- [x] wireguard (via tailscale)
+
+- [x] move all `inputs.nixpkgs-unstable...` to pkgs-unstable _2026-11-03_
 
 <!-- very future tasks -->
 - [ ] migrate to a configuration where [erase your darlings](https://grahamc.com/blog/erase-your-darlings/) is possible

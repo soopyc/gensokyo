@@ -1,16 +1,13 @@
 {
-  inputs,
+  pkgs,
   config,
   lib,
-  _system,
   _utils,
   ...
 }:
 let
-  # stable nixpkgs (@26.05) has v6 which is practically unusable compared to v7 in unstable.
-  python3Packages = inputs.nixpkgs-unstable.legacyPackages.${_system}.python3Packages;
+  inherit (pkgs) python3Packages;
   pkg = python3Packages.buildPythonApplication (final: {
-
     name = "gtck-webhook";
     pyproject = false;
     dontUnpack = true;

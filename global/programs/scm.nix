@@ -1,4 +1,4 @@
-{ inputs, _system, ... }:
+{ pkgs, ... }:
 {
   environment = {
     # for usage globally
@@ -12,7 +12,8 @@
 
     systemPackages = [
       # jujutsu
-      inputs.nixpkgs-unstable.legacyPackages.${_system}.jujutsu
+      pkgs.jj
+      # inputs.nixpkgs-unstable.legacyPackages.${_system}.jujutsu
     ];
   };
 
