@@ -13,6 +13,7 @@
       opensc
       pinentry-curses
 
+      age
       rage
       age-plugin-yubikey
     ]
