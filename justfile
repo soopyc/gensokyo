@@ -88,11 +88,12 @@ forall $filter="true" help="" fail-fast="" +cmd="help":
 				(builtins.attrValues configs) \
 			)"
 
-	if test '{{cmd}}' = "help"; then
+	if test '{{cmd}}' = "help" -o '{{help}}' = 'true'; then
 		just --usage forall
 		echo
 		echo '`filter` is a nix expression passed to `builtins.filter`.'
-		echo 'a `system` parameter is provided, which contains the nixos config as accessed with .#nixosConfigurations.${system}.'
+		echo 'a `system` parameter is provided, which contains the nixos system as accessed with .#nixosConfigurations.${system}.'
+		echo '  access the configuration with `system.config`.'
 		echo '`--impure` is passed to `nix eval`, so things like `builtins.currentSystem` work.'
 		echo
 		echo '`cmd` can be any valid bash syntax to be run for all systems. the ${sys} env var is set to the current one.'
@@ -242,4 +243,3 @@ diff:
 # update everything in flake.lock and commit
 flake-update:
 	nix flake update --commit-lock-file
-
