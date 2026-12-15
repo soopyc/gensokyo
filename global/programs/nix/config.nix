@@ -45,8 +45,8 @@ lib.mkMerge [
       fallback = true;
       connect-timeout = 30;
       max-jobs = "auto";
-      auto-optimise-store = true;
-      download-buffer-size = 268435456; # 256 MiB
+      auto-optimise-store = false; # this slows down building by a lot. do manual optimize from now on
+      download-buffer-size = 536870912; # 512 MiB
 
       flake-registry = ""; # use explicitly defined registry values below
       log-lines = 5; # rarely useful > 5, we have to scroll to find the error anyways if set to 25.
