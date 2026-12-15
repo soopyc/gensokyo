@@ -15,6 +15,7 @@
       compose2nix
 
       age # needed for tagpq interop
+      age-plugin-yubikey
 
       (inputs.nixpkgs-unstable.legacyPackages.${system}.python3.withPackages (
         p: with p; [

@@ -1,22 +1,24 @@
 let
+  key = name: builtins.readFile ./creds/sops/.keys/${name};
+
   # maintainers
-  age.soopyc_yub302 = "age1yubikey1qgmfcf0vddslyza7djdekjjk3t3u29d474c5xscmcdye8x3spvhlxxj23xz";
-  age.soopyc_yub901 = "age1yubikey1qdr5vxtgw0yxumm5gnhn7fcfpy8n0wvtw8yzug6qduwktj3j2n3vzu368ej";
-  age.soopyc_mbp14 = "age1zkafenrdkkmatjh034yykpzjzzs5fx6kft23jlmsung3dwyufcksds59l2";
+  age.soopyc_yk0 = key "s_19302295";
+  age.soopyc_yk1 = key "s_13901056";
+  age.soopyc_yk2 = key "s_19302432";
 
   # hosts
-  age.youmu = "age1hxuyl2uuktrv7q6rlw9ur8fkuurv0tgushfa3clyplqxnajyxc6quyrl8w";
-  age.koumakan = "age18h7hya5terghrwawgpny28swlat2nqkdrfd4clk0svujqlz9xfusd3zeqt";
-  age.satori = "age132qsqclmp5d6x968x5y8amdn90v64rldy3assprr8g8wjdpecvmqwryah8";
-  age.renko = "age1p6n5yh9fy09xspwf29klfsa4zdrhp04q22gvxkz2vvm88vt9tunsdn020s";
-  age.kita = "age1qzma7prftj6d4atqcmatdl9le0tuuqzegm6f8e9gkwrp3pja0aaqs49g7n";
-  age.nijika = "age1llxz2vd696pt46rdfwd9rfv2mycapqlsdjs2zlky6j5ujzmkyf7smlz6mm";
-  age.seika = "age1xddzsq2u5up0wm664u6q2us7dwy4qcx72kclj8dtsvvmkk98g9gs27kl8d";
+  age.youmu = key "youmu";
+  age.koumakan = key "koumakan";
+  age.satori = key "satori";
+  age.renko = key "renko";
+  age.kita = key "kita";
+  age.nijika = key "nijika";
+  # age.seika = "age1xddzsq2u5up0wm664u6q2us7dwy4qcx72kclj8dtsvvmkk98g9gs27kl8d";
   # age.bocchi = "age1kdctxllje2rw3kwpzell0rt6t7mruc3h3j5zfjelnpmahchjlaqs9v9vm9";
   # age.ryo = "age1tdatk0rrr6uf89g5vpq96wjcjcetkrs6yadkxv47v76q8qhtva2sn7tun2";
 
   deploy = {
-    age.patchy-ci = "age1vrqdvpemn0rd5d57dcc0ylevpd29mtfrxjg8yhxa06sj083er4uq0zs020";
+    age.patchy-ci = key "d_patchy-1797569041";
   };
 
   everything = [
@@ -34,9 +36,9 @@ let
         {
           age = [
             # admin
-            age.soopyc_mbp14
-            age.soopyc_yub302
-            age.soopyc_yub901
+            age.soopyc_yk0
+            age.soopyc_yk1
+            age.soopyc_yk2
           ]
           ++ [ age.${name} ]
           ++ identities;
@@ -58,7 +60,7 @@ in
     (mkHost "renko" [ ])
     (mkHost "kita" [ ])
     (mkHost "nijika" [ ])
-    (mkHost "seika" [ ])
+    # (mkHost "seika" [ ])
 
     # deployment stuff, separate from most everything else.
     {
@@ -66,14 +68,14 @@ in
       key_groups = [
         {
           age = [
-            age.soopyc_yub302
-            age.soopyc_yub901
+            age.soopyc_yk0
+            age.soopyc_yk1
+            age.soopyc_yk2
 
             deploy.age.patchy-ci
           ];
         }
       ];
     }
-
   ];
 }

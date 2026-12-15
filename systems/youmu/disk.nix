@@ -9,7 +9,10 @@
         partitions."swap" = {
           type = "0657fd6d-a4ab-43c4-84e5-0933c84b4f4f"; # swap
           size = "8G";
-          content.type = "swap";
+          content = {
+            type = "swap";
+            randomEncryption = true;
+          };
         };
       };
     };

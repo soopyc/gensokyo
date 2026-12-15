@@ -22,6 +22,7 @@
 - ["Private" use]()
   - [Ports](internal/ports.md)
   - [External Untracked Files](internal/ext-files.md)
+  - [PQ migration](internal/pq-migration.md)
   - [Presets]()
     - [`certificates`](internal/presets/certificates.md)
     - [`nginx`](internal/presets/nginx.md)

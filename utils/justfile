@@ -26,3 +26,6 @@ add-grafana-dashboard id name *title="":
 rebuild-collations:
 	run0 -u postgres --description "rebuild postgres collations" -- bash < $PWD/rebuild-collations.sh
 
+migrate-age-key host impermanent:
+	deno --allow-env --allow-run --allow-read=../creds/ --allow-write=../creds/ \
+		./migrate-age-keys.ts {{host}} {{impermanent}}

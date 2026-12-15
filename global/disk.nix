@@ -12,7 +12,8 @@ lib.mkIf config.gensokyo.traits.ephemeral {
   # to properly function (i.e. loading the ssh host key)
   # HACK: override sops-nix key path(s) to a location that's known to exist after initrd.
   # we should probably pr this to impermenance or something.
-  sops.age.sshKeyPaths = lib.singleton "/persist/etc/ssh/ssh_host_ed25519_key";
+  # sops.age.sshKeyPaths = lib.singleton "/persist/etc/ssh/ssh_host_ed25519_key";
+  sops.age.keyFile = lib.mkForce "/persist/private/a-k/xw.p";
 
   environment.persistence."/persist" = {
     files = [
