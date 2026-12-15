@@ -19,6 +19,10 @@
       return 0
     }
 
+    random_id() {
+      python -c 'import random;ri=random.randint;rr=random.randrange;print(f"{rr(9)}.{rr(9)}.{rr(9)}.{ri(100000000,999999999)}")'
+    }
+
     export compress_video
 
     # random aliases
