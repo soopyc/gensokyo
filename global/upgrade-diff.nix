@@ -9,7 +9,7 @@
     supportsDryActivation = true;
     text = ''
        if [[ -e /run/current-system ]]; then
-         ${lib.getExe pkgs.dix} --color always /run/current-system "$systemConfig"
+         ${lib.getExe pkgs.dix} diff --color always /run/current-system "$systemConfig"
       fi
     '';
   };
