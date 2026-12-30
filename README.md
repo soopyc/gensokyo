@@ -28,5 +28,5 @@ See ./TODO.md
 Viewing on <https://tangled.sh>? The SSH clone URL below is not correct for our knotserver. Use this instead:
 
 ```sh
-git clone knot@enanan.staging.soopy.moe:soopy.moe/gensokyo
+git clone ssh://git@enanan.staging.soopy.moe:2222/soopy.moe/gensokyo
 ```
