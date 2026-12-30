@@ -14,9 +14,10 @@ update-sops-config:
 		| cat - $OUT > ../.sops.yaml
 
 	for file in ../creds/sops/**/*; do sops updatekeys $file; done
+	echo -e '\x1b[31mplease run `rotate-sops-keys` if recipients were removed.\x1b[0m'
 
 rotate-sops-keys:
-	for file in ../creds/sops/**/*; do sops -i -r $file; done
+	for file in ../creds/sops/**/*; do echo rotating $file; sops -i -r $file; done
 
 add-grafana-dashboard id name *title="":
 	xh https://grafana.com/api/dashboards/{{id}} | \
